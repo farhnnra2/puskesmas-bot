@@ -1,0 +1,55 @@
+import express from "express";
+import "dotenv/config";
+import { jawabPesan } from "./core/brain.js";
+import { prosesBatchExcel } from "./services/excelWorker.js";
+import { startTelegramBot, bot } from "./adapters/telegram.js";
+import { startAdminBot } from "./adapters/telegramAdmin.js";
+
+const app = express();
+app.use(express.json());
+
+app.post("/api/chat", async (req, res) => {
+  const { userId = "guest", platform = "web", message } = req.body;
+  if (!message) return res.status(400).json({ error: "Pesan tidak boleh kosong" });
+
+  const balasan = await jawabPesan({ userId, platform, text: message });
+  res.json({ platform, userId, reply: balasan });
+});
+
+app.post("/webhook/whatsapp", async (req, res) => {
+  const sender = req.body.sender || req.body.from;
+  const message = req.body.message || req.body.text;
+  if (!sender || !message) return res.sendStatus(200);
+
+  const balasan = await jawabPesan({
+    userId: `wa_${sender}`,
+    platform: "whatsapp",
+    text: message,
+  });
+
+  console.log(`[WA -> ${sender}]: ${balasan}`);
+  res.json({ status: true, reply: balasan });
+});
+
+app.post("/api/proses-excel", async (req, res) => {
+  try {
+    const hasil = await prosesBatchExcel(
+      "./data/pasien_input.xlsx",
+      "./data/pasien_laporan_hasil.xlsx"
+    );
+    res.json({ message: "Proses batch selesai", ringkasan: hasil });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.get("/", (req, res) => {
+  res.send("Server Bot Puskesmas Tegal Barat Aktif!");
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`🚀 Server Omnichannel Bot berjalan di http://localhost:${PORT}`);
+  startTelegramBot();
+  startAdminBot(bot);
+});
