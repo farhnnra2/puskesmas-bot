@@ -7,13 +7,19 @@ import { startAdminBot } from "./adapters/telegramAdmin.js";
 
 const app = express();
 app.use(express.json());
+app.use(express.static("public")); // <-- Menyajikan public/index.html di rute "/"
 
 app.post("/api/chat", async (req, res) => {
-  const { userId = "guest", platform = "web", message } = req.body;
-  if (!message) return res.status(400).json({ error: "Pesan tidak boleh kosong" });
+  try {
+    const { userId = "guest", platform = "web", message } = req.body;
+    if (!message) return res.status(400).json({ error: "Pesan tidak boleh kosong" });
 
-  const balasan = await jawabPesan({ userId, platform, text: message });
-  res.json({ platform, userId, reply: balasan });
+    const balasan = await jawabPesan({ userId, platform, text: message });
+    res.json({ platform, userId, reply: balasan });
+  } catch (err) {
+    console.error("Error /api/chat:", err);
+    res.status(500).json({ error: "Terjadi gangguan pada server AI." });
+  }
 });
 
 app.post("/webhook/whatsapp", async (req, res) => {
@@ -41,10 +47,6 @@ app.post("/api/proses-excel", async (req, res) => {
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
-});
-
-app.get("/", (req, res) => {
-  res.send("Server Bot Puskesmas Tegal Barat Aktif!");
 });
 
 const PORT = process.env.PORT || 3000;

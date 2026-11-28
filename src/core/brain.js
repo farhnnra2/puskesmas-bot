@@ -15,12 +15,12 @@ const SOP_PUSKESMAS = `
 - Telepon Resmi: (0283) 351752
 - Layanan Asisten Virtual: Membantu informasi jadwal pelayanan & poli, syarat pendaftaran, cek status pendaftaran/antrean, pendaftaran pasien online (ketik "daftar"), serta menghubungkan pasien dengan petugas loket admin (balas angka "4").
 - Jam Operasional Rawat Jalan Pagi:
-  * Senin–Kamis: 08.00–11.00 WIB
-  * Jumat–Sabtu: 08.00–10.00 WIB
-  * Minggu, cuti bersama, dan libur nasional: Tutup
+  - Senin–Kamis: 08.00–11.00 WIB
+  - Jumat–Sabtu: 08.00–10.00 WIB
+  - Minggu, cuti bersama, dan libur nasional: Tutup
 - Layanan Tambahan:
-  * Rawat Jalan Sore: Senin–Sabtu, pukul 14.00–20.00 WIB
-  * Layanan IGD dan Persalinan: Buka 24 jam setiap hari
+  - Rawat Jalan Sore: Senin–Sabtu, pukul 14.00–20.00 WIB
+  - Layanan IGD dan Persalinan: Buka 24 jam setiap hari
 - Daftar Poli & Layanan: Poli Umum, Poli Anak, Poli Lansia, Poli Gigi, Poli KIA (Kesehatan Ibu & Anak), Laboratorium, Layanan TB (Tuberkulosis), dan Apotek.
 - Fasilitas & Aksesibilitas: Tersedia akses dan parkir khusus kursi roda, toilet ramah kursi roda, serta layanan ambulans.
 - Syarat Pendaftaran: Membawa KTP/KK asli atau Kartu BPJS Kesehatan aktif.
@@ -147,17 +147,18 @@ export async function jawabPesan({ userId, platform, text }) {
         }
         state.data.noHp = hpBersih;
         state.step = 4;
-        return `Langkah 4/4: Pilih *Poli Tujuan* dengan membalas angka:\n1. Poli Umum\n2. Poli Anak\n3. Poli Lansia\n4. Poli Gigi\n5. Poli KIA\n6. Layanan TB`;      }
+        return `Langkah 4/4: Pilih *Poli Tujuan* dengan membalas angka:\n1. Poli Umum\n2. Poli Anak\n3. Poli Lansia\n4. Poli Gigi\n5. Poli KIA\n6. Layanan TB`;
+      }
 
       if (state.step === 4) {
         const pilihanPoli = {
-        "1": "Poli Umum",
-        "2": "Poli Anak",
-        "3": "Poli Lansia",
-        "4": "Poli Gigi",
-        "5": "Poli KIA",
-        "6": "Layanan TB",
-      };
+          "1": "Poli Umum",
+          "2": "Poli Anak",
+          "3": "Poli Lansia",
+          "4": "Poli Gigi",
+          "5": "Poli KIA",
+          "6": "Layanan TB",
+        };
         const poliTerpilih = pilihanPoli[input] || (rawText.length > 3 ? rawText : null);
 
         if (!poliTerpilih) {
@@ -206,7 +207,11 @@ export async function jawabPesan({ userId, platform, text }) {
     balasan = `🔍 *Cek Status Pendaftaran*\nSilakan masukkan *16 digit NIK* yang digunakan saat mendaftar:`;
   } else if (input === "4" || input === "admin" || input.includes("hubungi petugas")) {
     userStates.set(userId, { flow: "LIVE_CHAT", nama: `Pasien (${userId})` });
-    balasan = `👩‍⚕️ *Terhubung dengan Petugas Loket*\nSilakan ketik pertanyaan atau keluhan Anda di bawah ini. Pesan akan langsung masuk ke admin kami.\n\n_(Ketik *selesai chat* jika sudah selesai)_`;
+    if (platform === "web") {
+      balasan = `👩‍⚕️ *Terhubung dengan Petugas Loket*\nSilakan ketik pertanyaan Anda beserta *Nama & Nomor HP/WA aktif* agar petugas kami dapat menghubungi Anda kembali.\n\n_(Ketik *selesai chat* jika sudah selesai)_`;
+    } else {
+      balasan = `👩‍⚕️ *Terhubung dengan Petugas Loket*\nSilakan ketik pertanyaan atau keluhan Anda di bawah ini. Pesan akan langsung masuk ke admin kami.\n\n_(Ketik *selesai chat* jika sudah selesai)_`;
+    }
   } else {
     // --- LAPISAN 2: AI GROQ FALLBACK ---
     const recentHistory = getHistory(userId).slice(-6);
