@@ -5,10 +5,8 @@ import { updateStatusDiSpreadsheet } from "../services/sheetService.js";
 const adminBot = new Bot(process.env.TELEGRAM_ADMIN_BOT_TOKEN);
 const ADMIN_CHAT_ID = process.env.ADMIN_TELEGRAM_CHAT_ID;
 
-// Menyimpan pemetaan: message_id di Bot Admin -> chatId Telegram Pasien
 const adminReplyMap = new Map();
 
-// 1. Notifikasi Pendaftaran Baru
 export async function kirimNotifKeAdmin({ noAntrean, nama, nik, noHp, poli }) {
   if (!ADMIN_CHAT_ID) return;
 
@@ -24,7 +22,6 @@ export async function kirimNotifKeAdmin({ noAntrean, nama, nik, noHp, poli }) {
   });
 }
 
-// 2. Teruskan Pesan Live Chat Pasien ke Bot Admin (Menu 4)
 export async function teruskanPesanKeAdmin({ chatIdPasien, namaPasien, teksPesan }) {
   if (!ADMIN_CHAT_ID) return;
 
@@ -34,7 +31,6 @@ export async function teruskanPesanKeAdmin({ chatIdPasien, namaPasien, teksPesan
     parse_mode: "Markdown",
   });
 
-  // Simpan ID pesan admin agar saat di-reply tahu harus dikirim ke pasien mana
   adminReplyMap.set(sentMsg.message_id, { chatIdPasien, namaPasien });
 }
 
@@ -46,7 +42,6 @@ export function startAdminBot(botPasien) {
     );
   });
 
-  // Tangani tombol Panggil / Selesai
   adminBot.on("callback_query:data", async (ctx) => {
     const data = ctx.callbackQuery.data;
     if (!data.startsWith("status:")) return;
@@ -88,10 +83,9 @@ export function startAdminBot(botPasien) {
     }
   });
 
-  // 3. Tangani Balasan (Reply) Petugas Admin ke Pasien
   adminBot.on("message:text", async (ctx) => {
     const replyTo = ctx.message.reply_to_message;
-    if (!replyTo) return; // Abaikan jika admin mengetik tanpa me-reply pesan pasien
+    if (!replyTo) return;
 
     const target = adminReplyMap.get(replyTo.message_id);
     if (!target) {

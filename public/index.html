@@ -93,7 +93,6 @@ Silakan pilih menu di bawah atau ketik pertanyaan Anda seputar jadwal poli, syar
   </div>
 
   <script>
-    // Buat ID unik per browser agar sesi pendaftaran pasien tidak tertukar antar pengunjung
     let userId = localStorage.getItem("puskesmas_web_uid");
     if (!userId) {
       userId = "web_" + Math.random().toString(36).substring(2, 10);
@@ -106,7 +105,6 @@ Silakan pilih menu di bawah atau ketik pertanyaan Anda seputar jadwal poli, syar
     const sendBtn = document.getElementById("sendBtn");
 
     function formatText(text) {
-      // Ubah format bold Markdown (**teks**) atau HTML dasar agar rapi di bubble chat
       return text
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
         .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")

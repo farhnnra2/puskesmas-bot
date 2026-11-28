@@ -7,7 +7,7 @@ import { startAdminBot } from "./adapters/telegramAdmin.js";
 
 const app = express();
 app.use(express.json());
-app.use(express.static("public")); // <-- Menyajikan public/index.html di rute "/"
+app.use(express.static("public"));
 
 app.post("/api/chat", async (req, res) => {
   try {

@@ -16,7 +16,6 @@ export function startTelegramBot() {
 
   bot = new Bot(token);
 
-  // 1. Handle Pesan Teks Biasa
   bot.on("message:text", async (ctx) => {
     const chatId = ctx.chat.id;
     const text = ctx.message.text;
@@ -31,7 +30,6 @@ export function startTelegramBot() {
 
       await ctx.reply(balasan, { parse_mode: "Markdown" });
     } catch (err) {
-      // Fallback jika ada simbol Markdown yang gagal di-parse Telegram
       const balasanPolos = await jawabPesan({
         userId: `tg_${chatId}`,
         platform: "telegram",
@@ -41,7 +39,6 @@ export function startTelegramBot() {
     }
   });
 
-  // 2. Handle Upload File Excel (.xlsx) Langsung di Chat
   bot.on("message:document", async (ctx) => {
     const doc = ctx.message.document;
 
@@ -54,7 +51,6 @@ export function startTelegramBot() {
 
       if (!fs.existsSync("./data")) fs.mkdirSync("./data");
 
-      // Ambil link download file dari server Telegram
       const file = await ctx.getFile();
       const fileUrl = `https://api.telegram.org/file/bot${token}/${file.file_path}`;
       const res = await fetch(fileUrl);
@@ -64,7 +60,6 @@ export function startTelegramBot() {
       const outputPath = `./data/hasil_${Date.now()}.xlsx`;
       fs.writeFileSync(inputPath, buffer);
 
-      // Proses menggunakan mesin anti-gagal
       const ringkasan = await prosesBatchExcel(inputPath, outputPath);
 
       await ctx.reply(
@@ -74,7 +69,6 @@ export function startTelegramBot() {
 
       await ctx.replyWithDocument(new InputFile(path.resolve(outputPath)));
 
-      // Hapus file input sementara
       fs.unlinkSync(inputPath);
     } catch (err) {
       console.error("Telegram Excel Error:", err.message);

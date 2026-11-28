@@ -1,8 +1,6 @@
 (function () {
-  // Ganti URL ini jika nanti domain berubah
   const BOT_URL = "https://puskesmas-bot.onrender.com";
 
-  // 1. Suntikkan CSS untuk tombol & popup pojok kanan bawah
   const style = document.createElement("style");
   style.innerHTML = `
     #ptb-chat-btn {
@@ -32,7 +30,6 @@
   `;
   document.head.appendChild(style);
 
-  // 2. Buat tombol melayang & container iframe
   const btn = document.createElement("button");
   btn.id = "ptb-chat-btn";
   btn.title = "Chat Puskesmas Tegal Barat";
@@ -45,7 +42,6 @@
   document.body.appendChild(btn);
   document.body.appendChild(box);
 
-  // 3. Toggle buka/tutup popup saat tombol diklik
   let isOpen = false;
   btn.addEventListener("click", () => {
     isOpen = !isOpen;

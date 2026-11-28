@@ -80,7 +80,6 @@ export async function jawabPesan({ userId, platform, text }) {
   if (userStates.has(userId)) {
     const state = userStates.get(userId);
 
-    // --- 1. ALUR LIVE CHAT DENGAN PETUGAS ADMIN ---
     if (state.flow === "LIVE_CHAT") {
       if (input === "selesai chat" || input === "selesai" || input === "menu") {
         userStates.delete(userId);
@@ -97,7 +96,6 @@ export async function jawabPesan({ userId, platform, text }) {
       return "📨 _Pesan Anda sudah diteruskan ke petugas loket. Mohon tunggu balasannya ya..._";
     }
 
-    // --- 2. ALUR CEK STATUS ---
     if (state.flow === "CEK_STATUS") {
       const nik = rawText.replace(/[^0-9]/g, "");
       if (nik.length !== 16) {
@@ -116,7 +114,6 @@ export async function jawabPesan({ userId, platform, text }) {
       }
     }
 
-    // --- 3. ALUR PENDAFTARAN PASIEN ---
     if (state.flow === "DAFTAR") {
       if (state.step === 1) {
         if (rawText.length < 3) {
@@ -187,7 +184,6 @@ export async function jawabPesan({ userId, platform, text }) {
     }
   }
 
-  // --- LAPISAN 1: MENU & RULE-BASED ---
   if (
     ["hi", "p", "menu", "mulai", "awoo", "awo", "alo", "infone", "/start"].includes(input) ||
     input.startsWith("halo") ||
@@ -213,7 +209,6 @@ export async function jawabPesan({ userId, platform, text }) {
       balasan = `👩‍⚕️ *Terhubung dengan Petugas Loket*\nSilakan ketik pertanyaan atau keluhan Anda di bawah ini. Pesan akan langsung masuk ke admin kami.\n\n_(Ketik *selesai chat* jika sudah selesai)_`;
     }
   } else {
-    // --- LAPISAN 2: AI GROQ FALLBACK ---
     const recentHistory = getHistory(userId).slice(-6);
     let suksesAI = false;
 
