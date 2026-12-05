@@ -8,7 +8,6 @@ import { startAdminBot } from "./adapters/telegramAdmin.js";
 const app = express();
 app.use(express.json());
 app.use(express.static("public"));
-app.use(express.json());
 
 app.post("/api/porto-chat", async (req, res) => {
   try {
