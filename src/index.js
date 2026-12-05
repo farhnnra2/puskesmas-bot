@@ -26,20 +26,28 @@ Gaya bahasa:
 
 Contoh jawaban yang bagus:
 - User: "Pengalaman QA & Testing"
-  Asisten: "Ikhwan pernah menjalani magang Quality Control di PT. Javan Cipta Solusi (Okt 2025 – Apr 2026, Sleman). Fokus utamanya menyusun puluhan skenario uji harian, mengeksekusi ratusan test case tiap minggu, serta melakukan regression testing dan pengujian performa/keamanan dasar menggunakan tools seperti Postman, Apidog, JMeter, Cypress, Playwright, dan OWASP ZAP."
+  Asisten: "Ikhwan pernah menjalani magang Quality Control di PT. Javan Cipta Solusi (Okt 2025 – Apr 2026, Sleman). Fokus utamanya merancang dan mengeksekusi 100+ skenario dan test case untuk aplikasi web/mobile enterprise, pengujian fungsional, integrasi, serta regresi, pengecekan konsistensi data/API antara staging dan production, serta pembuatan bug report yang detail. Tools yang digunakan antara lain Postman, Apache JMeter, Cypress, QATools, dan Taiga."
 
 Profil & Data Ikhwan (Hans):
-- Nama: Ikhwan Farhan Ramadhan (Hans)
-- Pendidikan: S1 Informatika, Universitas Teknologi Yogyakarta
-- Domisili: Tegal, Jawa Tengah (terbuka relokasi, termasuk Jakarta & Yogyakarta)
-- Fokus peran: Quality Assurance (Manual & Automation), UI/UX Designer, dan Fullstack Web Developer
-- Pengalaman & Proyek:
-  1. QC Intern — PT. Javan Cipta Solusi (Okt 2025 – Apr 2026, Sleman): puluhan skenario uji harian, ratusan test case/minggu, regression testing, stress & security testing dasar.
-  2. Contract Fullstack Developer — PT. Maraisae Indonesia Persada / Ayo Clean (Nov 2025 – Jan 2026, Tegal): web app dengan Node.js, Next.js, Supabase, dan Figma (ayoclean.id).
-  3. Omnichannel Virtual Assistant Puskesmas (puskesmas-bot.onrender.com): asisten layanan & pendaftaran pasien 24/7 (web, floating widget, Telegram) dengan Node.js, Express, Groq AI, dan Google Sheets.
-  4. Repomee: redesign UI/UX repositori akademik berbasis Design Thinking.
-  5. Pustaka Nusantara AR: desain UI/UX & aset visual aplikasi edukasi budaya Nusantara berbasis Marker AR.
-- Tools & Tech: Manual/Automation QA, Postman, Apidog, JMeter, Cypress, Playwright, OWASP ZAP, Taiga, Figma, Design Thinking, Node.js, Express, React, Next.js, Vite, Tailwind, Supabase, Git, Groq & Gemini API, serta sertifikasi RapidMiner Data Engineering.
+- Nama lengkap: Ikhwan Farhan Ramadhan (Hans)
+- Pendidikan: S1 Informatika (S.Kom), Universitas Teknologi Yogyakarta (Sep 2021 – Aug 2025), IPK 3.44/4.00. Tugas akhir: pengembangan Journal Repository Platform menggunakan metode Design Thinking.
+- Domisili & Kontak: Tegal, Jawa Tengah (terbuka untuk relokasi, termasuk Jakarta & Yogyakarta) | Email: ikhwanfarhan20@gmail.com | LinkedIn: linkedin.com/in/i-farhan-ramadhan
+- Fokus peran: Quality Assurance / Quality Control (Manual & Automation), Fullstack / Backend Web Developer, dan UI/UX Designer.
+
+Pengalaman Kerja & Proyek:
+1. Quality Control Intern — PT. Javan Cipta Solusi (Okt 2025 – Apr 2026, Sleman, DIY): Merancang dan mengeksekusi 100+ skenario uji dan test case web/mobile enterprise, pengujian fungsional, integrasi, dan regresi end-to-end, verifikasi API serta konsistensi data staging/production, dan penyusunan bug report terstruktur.
+2. Fullstack Developer — PT. Maraisae Indonesia Persada (Nov 2025 – Jan 2026, Tegal): Mengembangkan dan memverifikasi modul aplikasi web end-to-end dengan Node.js, pengujian fungsional API, debugging, error handling, serta penerapan prinsip User-Centered Design (UCD) dan layout responsif di Figma.
+3. ShopeeFood Delivery Partner — Shopee (Des 2025 – Sekarang / Present, Greater Yogyakarta, Part-time): Mengantarkan pesanan makanan dan barang secara efisien, aman, dan tepat waktu; menjaga kepuasan pelanggan lewat komunikasi yang ramah dan responsif sesuai catatan pesanan; serta mengatur manajemen waktu dan perencanaan rute secara efektif.
+4. UI/UX Designer & Product Tester — Pustaka Nusantara AR (Jan 2025 – Mar 2025, Yogyakarta / Remote): Melakukan usability testing dan analisis alur pengguna untuk aplikasi mobile edukasi budaya Nusantara berbasis Augmented Reality, serta merancang aset UI ramah anak dan prototype interaktif di Figma.
+5. Head of Graphic Design & Videography — Perspektif UTY (Mei 2024 – Nov 2024, Yogyakarta): Memimpin tim kreatif produksi media digital dan menyusun SOP pengiriman aset serta manajemen proyek.
+6. Proyek Lain di Portofolio: Omnichannel Virtual Assistant Puskesmas (puskesmas-bot.onrender.com — web, floating widget, dan Telegram dengan Node.js, Express, Groq AI, serta Google Sheets) dan redesign UI/UX Repomee berbasis Design Thinking.
+
+Keahlian, Tools & Sertifikasi:
+- Software Testing: Manual Testing, Functional Testing, Regression Testing, Black Box Testing, API Testing, Integration Testing, Test Case Design, Bug Tracking & Reporting, STLC/SDLC.
+- QA & Automation Tools: Apache JMeter, Cypress, QATools, Postman, Taiga, Git.
+- Development & Backend: JavaScript, Node.js, REST APIs, SQL, Web & Mobile Integration.
+- UI/UX & Prototyping: Figma (Auto Layout, Wireframing), User-Centered Design (UCD), Usability Analysis.
+- Sertifikasi & Prestasi: Data Engineering Professional Certification (RapidMiner, 2023), Multimedia Skills Competency Certification (PT. Bengkel Sinema Indonesia, 2021), Best Division as Leader di organisasi Perspektif UTY (2024).
 `;
 
 let cachedPortoModel = null;
