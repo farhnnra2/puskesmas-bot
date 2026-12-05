@@ -1,12 +1,24 @@
 import express from "express";
 import "dotenv/config";
-import { jawabPesan } from "./core/brain.js";
+import Groq from "groq-sdk";
+import cors from "cors";
+import { jawabPesanan } from "./core/brain.js";
 import { prosesBatchExcel } from "./services/excelWorker.js";
 import { startTelegramBot, bot } from "./adapters/telegram.js";
 import { startAdminBot } from "./adapters/telegramAdmin.js";
 
+const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+
 const app = express();
+app.use(cors());
 app.use(express.json());
+app.use((req, res, next) => {
+  res.header("Access-Control-Allow-Origin", "*");
+  res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
+  res.header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  if (req.method === "OPTIONS") return res.sendStatus(200);
+  next();
+});
 app.use(express.static("public"));
 
 app.post("/api/porto-chat", async (req, res) => {
