@@ -12,13 +12,6 @@ const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use((req, res, next) => {
-  res.header("Access-Control-Allow-Origin", "*");
-  res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
-  res.header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  if (req.method === "OPTIONS") return res.sendStatus(200);
-  next();
-});
 app.use(express.static("public"));
 
 const PORTO_SYSTEM_PROMPT = `
@@ -47,6 +40,50 @@ Keahlian & Tools:
 Jika ditanya soal kontak, CV, atau peluang kerja/proyek, arahkan pengunjung ke bagian Contact / tombol Download CV di halaman portofolio. Jika ada hal di luar informasi profil Hans, katakan terus terang bahwa informasinya belum tersedia di portofolio.
 `;
 
+let cachedPortoModel = null;
+
+async function getPortoModel() {
+  if (cachedPortoModel) return cachedPortoModel;
+
+  try {
+    const list = await groq.models.list();
+    const candidates = (list.data || [])
+      .map((m) => m.id)
+      .filter(
+        (id) =>
+          id &&
+          !id.includes("whisper") &&
+          !id.includes("tts") &&
+          !id.includes("orpheus") &&
+          !id.includes("guard") &&
+          !id.includes("vision") &&
+          !id.includes("safeguard") &&
+          !id.includes("prompt-guard")
+      );
+
+    candidates.sort((a, b) => {
+      const rank = (name) => {
+        const lower = name.toLowerCase();
+        if (lower.includes("instant") || lower.includes("8b")) return 1;
+        if (
+          lower.includes("70b") ||
+          lower.includes("versatile") ||
+          lower.includes("maverick") ||
+          lower.includes("scout")
+        )
+          return 2;
+        return 3;
+      };
+      return rank(a) - rank(b);
+    });
+
+    cachedPortoModel = candidates[0] || "llama-3.1-8b-instant";
+    return cachedPortoModel;
+  } catch {
+    return "llama-3.1-8b-instant";
+  }
+}
+
 app.post("/api/porto-chat", async (req, res) => {
   try {
     const { message, history = [] } = req.body;
@@ -62,10 +99,12 @@ app.post("/api/porto-chat", async (req, res) => {
         }))
       : [];
 
+    const selectedModel = await getPortoModel();
+
     const completion = await groq.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
-      temperature: 0.4,
-      max_tokens: 450,
+      model: selectedModel,
+      temperature: 0.45,
+      max_tokens: 650,
       messages: [
         { role: "system", content: PORTO_SYSTEM_PROMPT.trim() },
         ...formattedHistory,
@@ -79,6 +118,7 @@ app.post("/api/porto-chat", async (req, res) => {
 
     return res.json({ reply });
   } catch (err) {
+    cachedPortoModel = null; // reset cache jika model bermasalah
     console.error("Error /api/porto-chat:", err);
     return res.status(500).json({
       error: "Terjadi kendala pada server AI. Silakan coba lagi beberapa saat.",
