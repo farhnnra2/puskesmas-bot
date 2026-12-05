@@ -8,6 +8,46 @@ import { startAdminBot } from "./adapters/telegramAdmin.js";
 const app = express();
 app.use(express.json());
 app.use(express.static("public"));
+app.use(express.json());
+
+app.post("/api/porto-chat", async (req, res) => {
+  try {
+    const { message, history = [] } = req.body;
+
+    if (!message || typeof message !== "string" || !message.trim()) {
+      return res.status(400).json({ error: "Pesan tidak boleh kosong." });
+    }
+
+    const formattedHistory = Array.isArray(history)
+      ? history.slice(-6).map((item) => ({
+          role: item.role === "assistant" ? "assistant" : "user",
+          content: String(item.content || "").slice(0, 1000),
+        }))
+      : [];
+
+    const completion = await groq.chat.completions.create({
+      model: "llama-3.3-70b-versatile",
+      temperature: 0.4,
+      max_tokens: 450,
+      messages: [
+        { role: "system", content: PORTO_SYSTEM_PROMPT.trim() },
+        ...formattedHistory,
+        { role: "user", content: message.trim().slice(0, 1000) },
+      ],
+    });
+
+    const reply =
+      completion.choices?.[0]?.message?.content?.trim() ||
+      "Maaf, saya belum bisa memproses jawaban saat ini.";
+
+    return res.json({ reply });
+  } catch (err) {
+    console.error("Error /api/porto-chat:", err);
+    return res.status(500).json({
+      error: "Terjadi kendala pada server AI. Silakan coba lagi beberapa saat.",
+    });
+  }
+});
 
 app.post("/api/chat", async (req, res) => {
   try {
