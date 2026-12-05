@@ -2,7 +2,7 @@ import express from "express";
 import "dotenv/config";
 import Groq from "groq-sdk";
 import cors from "cors";
-import { jawabPesanan } from "./core/brain.js";
+import { jawabPesan } from "./core/brain.js";
 import { prosesBatchExcel } from "./services/excelWorker.js";
 import { startTelegramBot, bot } from "./adapters/telegram.js";
 import { startAdminBot } from "./adapters/telegramAdmin.js";
